@@ -1,0 +1,63 @@
+# Agent 团队日报系统配置
+# 最后更新：2026-03-08
+
+# 日报发送配置
+report:
+  send_time: "22:00"  # 每晚 22:00 发送
+  timezone: "Asia/Shanghai"
+  channel: "feishu"
+  recipient: "老师"
+  recipient_user_id: "ou_aeb4481eef6a2cc1bb3ad4297dc719dc"
+
+# Agent 团队配置
+agents:
+  - name: "Ann"
+    code: "ann"
+    workspace: "/media/ck/PortableSSD/Jetson/openclaw-workspaces/main"
+    role: "主调度、用户交互"
+    
+  - name: "Atlas"
+    code: "atlas"
+    workspace: "/media/ck/PortableSSD/Jetson/openclaw-workspaces/ann-test"
+    role: "测试、实验"
+    
+  - name: "Aria"
+    code: "aria"
+    workspace: "/media/ck/PortableSSD/Jetson/openclaw-workspaces/ann-hr"
+    role: "HR、人事"
+    
+  - name: "Axel"
+    code: "axel"
+    workspace: "/media/ck/PortableSSD/Jetson/openclaw-workspaces/ann-code"
+    role: "代码开发"
+    
+  - name: "Aurora"
+    code: "aurora"
+    workspace: "/media/ck/PortableSSD/Jetson/openclaw-workspaces/ann-research"
+    role: "研究分析"
+
+# 工作日志配置
+work_log:
+  log_directory: "work-logs"  # 相对于各 Agent 工作区
+  file_format: "{agent}-{date}.md"  # 例如：ann-2026-03-08.md
+  date_format: "%Y-%m-%d"
+
+# 日报模板配置
+template:
+  daily_report: "daily-report-template.md"
+  work_log: "agent-work-log-template.md"
+
+# 定时任务配置
+cron:
+  enabled: true
+  schedule: "0 22 * * *"  # 每天 22:00
+  command: "openclaw daily-report --generate --send"
+  log_file: "/media/ck/PortableSSD/Jetson/openclaw-workspaces/ann-hr/cron.log"
+
+# 统计指标
+metrics:
+  - "任务总数"
+  - "完成任务数"
+  - "进行中任务数"
+  - "总工时"
+  - "产出文件数"
